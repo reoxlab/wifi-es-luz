@@ -449,7 +449,9 @@ def escena_cierre(surf, t, tg):
     dibujar_texto(surf, "Ciencia y tecnología sin humo", 52, DORADO,
                   ANCHO // 2, 1560, 960, 1.2)
     dibujar_texto(surf, "Inspirado en el reel de @physicsgene", 30, SUAVE,
-                  ANCHO // 2, 1700, 960, 1.2)
+                  ANCHO // 2, 1680, 960, 1.2)
+    dibujar_texto(surf, "Animación con Python y pygame", 30, SUAVE,
+                  ANCHO // 2, 1760, 960, 1.2)
 
 
 ESCENAS = [

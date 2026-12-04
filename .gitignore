@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+graphify-out/
+*.mp4
+fotograma-*.png
+.pytest_cache/

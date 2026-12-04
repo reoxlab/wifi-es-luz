@@ -43,6 +43,12 @@ FUENTE = "/home/rixuko/.fonts/Montserrat-Variable.ttf"
 
 R = resumen_casos()
 
+# Ecuación de la energía del fotón, tal como se muestra en pantalla.
+# Usa el símbolo griego λ (U+03BB); la fuente Montserrat lo trae.
+# No escribir la palabra "lambda": en pantalla se vería el nombre
+# en letras en vez del símbolo.
+ECUACION_ENERGIA = "E = h · c / λ"
+
 
 def _color(hexadecimal):
     """Convierte un color #RRGGBB en tupla RGB para pygame."""
@@ -329,12 +335,12 @@ def escena_longitudes(surf, t, tg):
 
 
 def escena_ecuacion(surf, t, tg):
-    """E = h·c / lambda: la energía de cada paquete de luz."""
+    """E = h·c / λ: la energía de cada paquete de luz."""
     surf.fill(_color(FONDO))
     cabecera(surf)
     dibujar_texto(surf, "CADA PAQUETE LLEVA\nUNA ENERGÍA DISTINTA",
                   64, BLANCO, ANCHO // 2, 150, 960, 1.2)
-    dibujar_texto(surf, "E = h · c / lambda", 96, DORADO, ANCHO // 2, 480,
+    dibujar_texto(surf, ECUACION_ENERGIA, 96, DORADO, ANCHO // 2, 480,
                   960, 1.2)
     dibujar_texto(surf, "a mayor longitud de onda,\nmenor energía por paquete",
                   42, SUAVE, ANCHO // 2, 660, 900, 1.3)
@@ -436,8 +442,37 @@ def escena_metal(surf, t, tg):
     pie(surf, "Por eso el metal brilla... y tu señal\nmuere dentro de un ascensor.")
 
 
+def tarjeta_suscripcion(surf):
+    """Tarjeta final de suscripción (regla permanente 2026-12-03).
+
+    Corta, solo al final del vídeo, nunca en medio de la explicación:
+    nombre del canal, cuenta y lema. Sin voz genérica: el vídeo sigue
+    sin narración (texto en pantalla).
+
+    Parámetros:
+        surf: superficie pygame donde dibujar.
+    """
+    surf.fill(_color(FONDO))
+    cabecera(surf)
+    dibujar_texto(surf, "REOX LAB", 150, BLANCO, ANCHO // 2, 500, 960, 1.05)
+    dibujar_texto(surf, "@reoxlab", 96, DORADO, ANCHO // 2, 820, 960, 1.2)
+    dibujar_texto(surf, "Ciencia y tecnología sin humo", 52, DORADO,
+                  ANCHO // 2, 1080, 960, 1.2)
+    dibujar_texto(surf, "Suscríbete para más ciencia", 44, SUAVE,
+                  ANCHO // 2, 1250, 960, 1.2)
+
+
 def escena_cierre(surf, t, tg):
-    """Cierre con el veredicto y el lema."""
+    """Cierre con el veredicto y el lema; últimos 3 s, tarjeta de suscripción.
+
+    Parámetros:
+        surf, t, tg: como en las demás escenas; t es el tiempo local
+        de la escena (0-6 s). A partir de t = 3 s se muestra la tarjeta
+        de suscripción en vez del veredicto.
+    """
+    if t >= 3:
+        tarjeta_suscripcion(surf)
+        return
     surf.fill(_color(FONDO))
     cabecera(surf)
     dibujar_texto(surf, "TU WI-FI ES LUZ.", 88, BLANCO, ANCHO // 2, 480, 960,

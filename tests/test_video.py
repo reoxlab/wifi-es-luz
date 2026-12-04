@@ -67,3 +67,35 @@ def test_escena_para_cubre_los_55_segundos():
               41, 48.9, 49, 54.9]:
         funcion, _ = escena_para(t)
         assert callable(funcion)
+
+
+def test_ecuacion_usa_simbolo_lambda():
+    """La ecuación en pantalla usa el símbolo λ, no la palabra 'lambda'.
+
+    La v0.1.0 mostraba «E = h · c / lambda» con la palabra escrita en
+    letras; debe verse el símbolo griego λ (U+03BB).
+    """
+    from video_pygame import ECUACION_ENERGIA
+
+    assert "λ" in ECUACION_ENERGIA
+    assert "lambda" not in ECUACION_ENERGIA
+    assert ECUACION_ENERGIA == "E = h · c / λ"
+
+
+def _hay_color_en_banda(arr, rgb, y0, y1, tolerancia=40):
+    """Dice si hay píxeles cerca de rgb en la banda vertical y0-y1."""
+    banda = arr[y0:y1]
+    diferencia = np.abs(banda.astype(int) - np.array(rgb, dtype=int))
+    return bool((diferencia.max(axis=2) <= tolerancia).any())
+
+
+def test_cierre_tiene_tarjeta_suscripcion_al_final():
+    """A t=53 s se ve la tarjeta de suscripción; a t=50 s, el veredicto.
+
+    Regla permanente 2026-12-03: tarjeta corta al final, con el lema
+    y @reoxlab. La tarjeta lleva «@reoxlab» en dorado a media altura;
+    el veredicto no tiene dorado en esa banda.
+    """
+    dorado = (0xCC, 0xA7, 0x57)
+    assert _hay_color_en_banda(renderizar_fotograma(53.0), dorado, 800, 1150)
+    assert not _hay_color_en_banda(renderizar_fotograma(50.0), dorado, 800, 1150)

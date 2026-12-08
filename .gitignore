@@ -3,5 +3,7 @@ __pycache__/
 .venv/
 graphify-out/
 *.mp4
+*.log
+rerender-v020-launch.*
 fotograma-*.png
 .pytest_cache/

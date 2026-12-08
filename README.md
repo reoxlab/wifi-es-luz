@@ -1,31 +1,29 @@
-# Tu Wi-Fi es luz — versión Reox Lab
+# Tu Wi-Fi es luz — versión Reox Lab (v0.2.0)
 
-Animación 2D (pygame, sin OpenFOAM: aquí no hay flujo que simular) del
-reel de @physicsgene «Your Wi-Fi is made of light»
-(Instagram Df2VPN9RbqS, 17 nov 2026).
+Animación 2D (pygame + ffmpeg) que explica por qué el Wi-Fi atraviesa
+una pared de ladrillo mientras la luz visible se absorbe. El modelo
+físico, los supuestos y las referencias están documentados en
+`docs/modelo.md`.
 
 ## El vídeo
 
-- `wifi-es-luz-9x16.mp4` — 1080×1920, 55 s, 30 fps, sin audio.
-- Misma estructura narrativa del original, con diseño Reox Lab y con
-  los números y ecuaciones que el original no tiene: `E = h·c/λ`,
-  luz de 500 nm → 2,48 eV, Wi-Fi de 2,4 GHz → 0,00001 eV, brecha del
-  vidrio ~9 eV.
-- Texto completo en español en pantalla (sin narración: no había
-  grabación de voz disponible para este proyecto).
+- `wifi-es-luz-9x16-v020.mp4` — 1080×1920, 45,0 s exactos, 30 fps, H.264
+  + pista de audio AAC (`assets/heroic-age.mp3`, CC0).
+- Esqueleto maestro de 45 s con capas fijas en todo el vídeo: logotipo
+  horizontal v2 (`REOX LAB`) en cabecera y pastilla «Simulado con Python».
+- Texto completo en español en pantalla, unidades SI, una cifra por plano.
 
 ## Escenas
 
 | Tiempo | Escena |
 |---|---|
-| 0–4 s | Portada: «Tu Wi-Fi es luz» |
-| 4–11 s | El muro para la luz; el Wi-Fi pasa hasta el teléfono |
-| 11–18 s | Longitudes de onda: ~0,5 µm frente a ~12 cm |
-| 18–26 s | Ecuación E = h·c/λ y energías por paquete |
-| 26–34 s | Escalera de energía: el electrón solo toma el paquete que sube |
-| 34–41 s | Vidrio: brecha ~9 eV, ni la luz llega; el muro es una ventana |
-| 41–49 s | Metal: electrones libres, refleja las dos; señal muerta en el ascensor |
-| 49–55 s | Cierre: «Tu Wi-Fi es luz. Y el muro, una ventana.» |
+| 0–3 s | Gancho en movimiento desde t=0: muro, luz absorbida y Wi-Fi al teléfono |
+| 3–10 s | Referencia: 500 nm frente a 2,4 GHz (12,49 cm) y cociente ≈ 250 000 |
+| 10–20 s | Cambio: escalera de energía (~2 eV); 2,48 eV vs 0,00001 eV |
+| 20–24 s | Núcleo técnico: `E = h · c / λ` y fragmento real de `fisica.py` |
+| 24–36 s | Contraste con la misma escala: vidrio (~9 eV) y metal (electrones libres) |
+| 36–42 s | Veredicto sobre el resultado visible: «Tu Wi-Fi es luz. Y el muro, una ventana.» |
+| 42–45 s | Tarjeta final única: fondo vino `#80001E`, ¡Suscríbete!, lema y `@reoxlab` |
 
 ## Física
 
@@ -39,23 +37,23 @@ luz visible supera. El metal refleja por sus electrones libres.
 ```bash
 # Entorno (Magi): venv ~/venvs/wifi-es-luz (Python 3.11 + pygame)
 ~/venvs/wifi-es-luz/bin/python -m pytest tests/ -q
-PYTHONPATH=src:render ~/venvs/wifi-es-luz/bin/python render/video_pygame.py
+~/venvs/wifi-es-luz/bin/python render/video_pygame.py
 # Fotogramas de verificación (sin renderizar el vídeo):
-PYTHONPATH=src:render ~/venvs/wifi-es-luz/bin/python render/video_pygame.py \
-    --fotogramas "2,7,14,22,30,37,45,52"
+~/venvs/wifi-es-luz/bin/python render/video_pygame.py \
+    --fotogramas "0,5,15,22,27,33,39,43.5"
 ```
 
 ## Estructura
 
 ```
 src/wifi_es_luz/fisica.py   números (E = h·c/λ) y casos del vídeo
-render/video_pygame.py      animación 2D headless + ffmpeg
-tests/                      11 tests de física + 7 tests del render
-docs/modelo.md              física, números verificados, supuestos
+render/video_pygame.py      animación 2D headless + ffmpeg + audio CC0
+assets/                     logotipo v2 y pista CC0 heroic-age.mp3
+tests/                      tests de física + tests del render y vídeo
+docs/modelo.md              física, números verificados, supuestos y referencia
 ```
 
-## Licencia y crédito
+## Marca
 
-Inspirado en el reel de @physicsgene. Marca Reox Lab: vino #80001E,
-dorado #CCA757, carbón #131315, Montserrat, «Ciencia y tecnología sin
-humo».
+Marca Reox Lab: vino `#80001E`, dorado `#CCA757`, carbón `#131315`,
+Montserrat, «Ciencia y tecnología sin humo».

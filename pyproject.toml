@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wifi-es-luz"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = ["numpy", "pygame"]
 
@@ -12,5 +12,5 @@ dependencies = ["numpy", "pygame"]
 dev = ["pytest"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "."]
+pythonpath = ["src", "render", "."]
 testpaths = ["tests"]

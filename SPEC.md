@@ -93,8 +93,6 @@ zonas seguras: libres los ~180 px superiores, ~320 px inferiores y
 - La portada estática 0–4 s.
 - La duración 55 s (ahora 45,0 s exactos).
 - El silencio (ahora música CC0 real).
-- La leyenda «Inspirado en…» / crédito al autor original en
-  pantalla (README: sustituir «Inspirado en el reel de @physicsgene»
   por una nota interna en `docs/modelo.md`, que ya la tiene; el
   README no lleva leyenda de crédito visible).
 - El cierre antiguo 49–55 s (lo sustituye la tarjeta única 42–45 s).

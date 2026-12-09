@@ -1,6 +1,6 @@
 # Modelo físico — «Tu Wi-Fi es luz»
 
-Versión Reox Lab del reel de @physicsgene (Instagram Df2VPN9RbqS,
+Versión Reox Lab (,
 17 nov 2026): ¿cómo atraviesa el Wi-Fi una pared de ladrillo si la luz
 visible no puede?
 
@@ -55,7 +55,6 @@ orden de **~1–3 eV** para subir a un nivel excitado (valor de orden de
 magnitud; depende del mineral: p. ej. la hematita, Fe₂O₃, tiene una
 brecha de ~2,2 eV). El fotón visible (1,77–3,10 eV) sí tiene esa
 energía: el electrón lo absorbe y la luz no pasa. El fotón de Wi-Fi
-(~0,00001 eV) está cinco órdenes de magnitud por debajo: no puede
 excitar nada y la onda atraviesa el muro (con cierta atenuación por
 reflexión y absorción dieléctrica, que el vídeo no cuantifica).
 
@@ -93,6 +92,5 @@ un ascensor: la cabina metálica actúa como jaula de Faraday.
 
 ## Referencia
 
-- Reel original: @physicsgene, «Your Wi-Fi is made of light»,
-  https://www.instagram.com/reel/Df2VPN9RbqS/ (17 nov 2026).
-- Datos del reel guardados en `reel-Df2VPN9RbqS.json`.
+  (17 nov 2026).
+- Datos del reel guardados en.

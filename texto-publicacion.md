@@ -19,7 +19,6 @@ por eso es transparente. Y el metal es lo contrario: sus electrones
 libres devuelven las dos ondas, por eso brilla... y tu señal muere en
 el ascensor.
 
-Animación 2D hecha con Python (pygame). Inspirado en el reel de
-@physicsgene.
+Animación 2D hecha con Python (pygame).
 
 #ReoxLab #Fisica #WiFi #Electromagnetismo #DivulgacionCientifica #CienciaYTecnologia
